@@ -125,4 +125,19 @@ describe('/v1/fonts', () => {
     assert.notEqual(res255.header('etag'), undefined);
     assert.equal(res255.header('cache-control'), 'public, max-age=604800, stale-while-revalidate=86400');
   });
+
+  it('should reject directory traversal in fontStack and range', async (t) => {
+    t.mock.method(ConfigLoader, 'getDefaultConfig', () => config);
+    await fsa.write(new URL('memory://assets/secret.pbf'), Buffer.from('secret'));
+
+    const resStack = await handler.router.handle(
+      mockRequest(`/v1/fonts/${encodeURIComponent('../../secret')}/0-255.pbf`),
+    );
+    assert.equal(resStack.status, 404);
+
+    const resRange = await handler.router.handle(
+      mockRequest(`/v1/fonts/Roboto Thin/${encodeURIComponent('../../secret')}.pbf`),
+    );
+    assert.equal(resRange.status, 404);
+  });
 });

@@ -6,6 +6,7 @@ import { ConfigLoader } from './config.loader.js';
 import { isGzip } from './cotar.serve.js';
 import { Etag } from './etag.js';
 import { NotFound, NotModified } from './response.js';
+import { resolveSafeUrl } from './safe.url.js';
 import { CoSources } from './source.cache.js';
 
 export class AssetProvider {
@@ -23,8 +24,10 @@ export class AssetProvider {
     if (url.pathname.endsWith('.tar.co')) return await this.getFromCotar(url, fileName);
 
     // get assets file for directory
+    const filePath = resolveSafeUrl(url, fileName);
+    if (filePath == null) return null;
+
     try {
-      const filePath = new URL(fileName, url);
       return await fsa.read(filePath);
     } catch (e) {
       if ((e as { code: number })?.code === 404) return null;

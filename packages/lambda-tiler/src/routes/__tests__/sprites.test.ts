@@ -69,4 +69,11 @@ describe('/v1/sprites', () => {
     assert.equal(res.header('cache-control'), 'public, max-age=604800, stale-while-revalidate=86400');
     assert.deepEqual(JSON.parse(gunzipSync(Buffer.from(res.body, 'base64')).toString()), { test: true });
   });
+
+  it('should reject directory traversal in spriteName', async () => {
+    await fsa.write(new URL('fake-s3://assets/secret.json'), Buffer.from(JSON.stringify({ secret: true })));
+
+    const res = await handler.router.handle(mockRequest(`/v1/sprites/${encodeURIComponent('../secret.json')}`));
+    assert.equal(res.status, 404);
+  });
 });
