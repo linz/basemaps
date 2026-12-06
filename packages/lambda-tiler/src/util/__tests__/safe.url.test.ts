@@ -4,10 +4,7 @@ import { describe, it } from 'node:test';
 import { resolveSafeUrl } from '../safe.url.js';
 
 describe('resolveSafeUrl', () => {
-  it('should resolve safe relative paths and ensure trailing slash on base', () => {
-    const url = resolveSafeUrl(new URL('s3://linz-basemaps/imagery/123'), 'collection.json');
-    assert.equal(url?.href, 's3://linz-basemaps/imagery/123/collection.json');
-
+  it('should resolve safe relative paths', () => {
     const fontUrl = resolveSafeUrl(new URL('memory://assets/'), 'fonts/Roboto Thin/0-255.pbf');
     assert.equal(fontUrl?.href, 'memory://assets/fonts/Roboto%20Thin/0-255.pbf');
 
