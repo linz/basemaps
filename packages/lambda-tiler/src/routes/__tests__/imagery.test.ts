@@ -62,4 +62,27 @@ describe('ImageryRoute', () => {
     assert.equal(res200.status, 200);
     assert.equal(res200.headers.get('content-disposition'), undefined);
   });
+
+  it('should reject directory traversal and URL scheme overrides', async (t) => {
+    const fakeImagery = { ...Imagery3857 };
+    config.put(fakeImagery);
+    fakeImagery.uri = 'memory://imagery/sub/';
+
+    await memory.write(fsa.toUrl('memory://imagery/secret.json'), JSON.stringify({ secret: true }));
+    t.mock.method(ConfigLoader, 'getDefaultConfig', () => Promise.resolve(config));
+
+    const blocked = [
+      encodeURIComponent('../secret.json'),
+      encodeURIComponent('/secret.json'),
+      encodeURIComponent('memory://imagery/secret.json'),
+      encodeURIComponent('https://example.com/a.json'),
+      encodeURIComponent('file:///etc/passwd.json'),
+      encodeURIComponent('//other-bucket/secret.json'),
+    ];
+
+    for (const bad of blocked) {
+      const res = await handler.router.handle(mockRequest(`/v1/imagery/${fakeImagery.id}/${bad}`));
+      assert.equal(res.status, 404, `Expected 404 for ${bad}`);
+    }
+  });
 });

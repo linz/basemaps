@@ -9,6 +9,7 @@ import { ConfigLoader } from '../util/config.loader.js';
 import { isGzip } from '../util/cotar.serve.js';
 import { Etag } from '../util/etag.js';
 import { NotFound, NotModified } from '../util/response.js';
+import { resolveSafeUrl } from '../util/safe.url.js';
 
 const gzipP = promisify(gzip);
 
@@ -41,7 +42,8 @@ export async function imageryGet(req: LambdaHttpRequest<ImageryGet>): Promise<La
   const imagery = await config.Imagery.get(config.Imagery.id(req.params.imageryId));
   if (imagery == null) return NotFound();
 
-  const targetPath = new URL(requestedFile, fsa.toUrl(imagery.uri));
+  const targetPath = resolveSafeUrl(fsa.toUrl(imagery.uri), requestedFile);
+  if (targetPath == null) return NotFound();
 
   try {
     const buf = await fsa.read(targetPath);
