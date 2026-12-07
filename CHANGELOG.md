@@ -3,6 +3,19 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [8.24.0](https://github.com/linz/basemaps/compare/v8.23.0...v8.24.0) (2026-12-06)
+
+
+### Features
+
+* add "projection" stylejson key for maplibre v6+ support ([#3673](https://github.com/linz/basemaps/issues/3673)) ([3c96aac](https://github.com/linz/basemaps/commit/3c96aac57bad0a38e8126c005446933b9f8f78ec))
+
+
+### Bug Fixes
+
+* resolve urls in a safer manner BM-2022 ([#3677](https://github.com/linz/basemaps/issues/3677)) ([8e3d8af](https://github.com/linz/basemaps/commit/8e3d8af6f393722a82967f2bbdb529cc2c9f84a7))
+* wait for stdout read before resolving local command ([#3676](https://github.com/linz/basemaps/issues/3676)) ([9838bec](https://github.com/linz/basemaps/commit/9838bec907695d39ae5efd711f99a3cc5ba8298d))
+
 ## [8.23.0](https://github.com/linz/basemaps/compare/v8.22.1...v8.23.0) (2026-10-27)
 
 

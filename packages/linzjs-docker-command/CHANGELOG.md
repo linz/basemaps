@@ -41,6 +41,13 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+## [8.0.1](https://github.com/linz/basemaps/compare/docker-command-v8.0.0...docker-command-v8.0.1) (2026-12-06)
+
+
+### Bug Fixes
+
+* wait for stdout read before resolving local command ([#3676](https://github.com/linz/basemaps/issues/3676)) ([9838bec](https://github.com/linz/basemaps/commit/9838bec907695d39ae5efd711f99a3cc5ba8298d))
+
 ## [6.32.1](https://github.com/linz/basemaps/compare/v6.32.0...v6.32.1) (2022-07-28)
 
 **Note:** Version bump only for package @linzjs/docker-command
