@@ -1,5 +1,6 @@
 import type { ConfigImagery } from '@basemaps/config/build/config/imagery.js';
 import type { ConfigTileSetRaster } from '@basemaps/config/build/config/tile.set.js';
+import { TileSetType } from '@basemaps/config/build/config/tile.set.js';
 import { DefaultExaggeration } from '@basemaps/config/build/config/vector.style.js';
 import type { TileMatrixSet } from '@basemaps/geo';
 import { GoogleTms, LocationUrl } from '@basemaps/geo';
@@ -196,6 +197,7 @@ export class Debug extends Component<{ map: maplibregl.Map }, DebugState> {
       this.setState({ tileSet, config: Config.map.config });
 
       if (tileSet == null) return;
+      if (tileSet.type !== TileSetType.Raster) return;
       if (tileSet.layers.length !== 1) return;
 
       const projectionCode = Config.map.tileMatrix.projection.code;
