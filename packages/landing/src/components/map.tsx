@@ -21,6 +21,20 @@ export function onMapLoaded(map: maplibregl.Map, cb: () => void): void {
   setTimeout(() => onMapLoaded(map, cb), 100);
 }
 
+/**
+ * Strip `projection` from the style JSON before MapLibre validates it,
+ *
+ * TODO: Remove when projection support is enabled in basmemaps-landing requires maplibre-gl v6+
+ * @see BM-2023
+ */
+function stripProjection(
+  _previousStyle: maplibre.StyleSpecification | undefined,
+  nextStyle: maplibre.StyleSpecification,
+): maplibre.StyleSpecification {
+  delete nextStyle.projection;
+  return nextStyle;
+}
+
 export class Basemaps extends Component<unknown, { isLayerSwitcherEnabled: boolean }> {
   map!: maplibregl.Map;
   el?: HTMLElement;
@@ -151,7 +165,7 @@ export class Basemaps extends Component<unknown, { isLayerSwitcherEnabled: boole
     this.ensureScaleControl();
     this.ensureElevationControl();
     const style = getTileGridStyle(Config.map.tileMatrix, Config.map);
-    this.map.setStyle(style);
+    this.map.setStyle(style, { transformStyle: stripProjection });
     if (Config.map.tileMatrix !== GoogleTms) {
       this.map.setMaxBounds([-179.9, -85, 179.9, 85]);
     } else {
@@ -173,7 +187,6 @@ export class Basemaps extends Component<unknown, { isLayerSwitcherEnabled: boole
 
     this.map = new maplibre.Map({
       container: this.el,
-      style,
       maxPitch: LocationUrl.PitchMaxDegrees, // allow users to see more of the horizon, above 60 is experimental
       center: [location.lon, location.lat], // starting position [lon, lat]
       zoom: location.zoom, // starting zoom
@@ -181,6 +194,7 @@ export class Basemaps extends Component<unknown, { isLayerSwitcherEnabled: boole
       pitch: cfg.location.pitch ?? 0,
       attributionControl: false,
     });
+    this.map.setStyle(style, { transformStyle: stripProjection });
 
     this.mapAttr = new MapAttribution();
     this.map.addControl(this.mapAttr, 'bottom-right');
