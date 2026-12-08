@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [8.10.21](https://github.com/linz/basemaps/compare/server-v8.10.20...server-v8.10.21) (2026-12-08)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * devDependencies
+    * @basemaps/landing bumped from ^8.14.2 to ^8.14.3
+  * optionalDependencies
+    * @basemaps/landing bumped from ^8.14.2 to ^8.14.3
+
 ## [8.10.20](https://github.com/linz/basemaps/compare/server-v8.10.19...server-v8.10.20) (2026-12-06)
 
 

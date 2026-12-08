@@ -12,15 +12,15 @@
   "packages/geo": "8.9.1",
   "packages/lambda-analytic-cloudfront": "8.9.12",
   "packages/lambda-tiler": "8.15.0",
-  "packages/landing": "8.14.2",
+  "packages/landing": "8.14.3",
   "packages/linzjs-docker-command": "8.0.1",
   "packages/linzjs-geojson": "8.0.0",
   "packages/linzjs-metrics": "8.0.0",
-  "packages/server": "8.10.20",
+  "packages/server": "8.10.21",
   "packages/shared": "8.10.1",
   "packages/smoke": "8.1.0",
   "packages/sprites": "8.0.0",
   "packages/tiler": "8.12.4",
   "packages/tiler-sharp": "8.12.1",
-  ".": "8.24.0"
+  ".": "8.24.1"
 }
