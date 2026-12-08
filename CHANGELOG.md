@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [8.24.1](https://github.com/linz/basemaps/compare/v8.24.0...v8.24.1) (2026-12-08)
+
+
+### Bug Fixes
+
+* **landing:** remove style.json projection key BM-2023 ([#3678](https://github.com/linz/basemaps/issues/3678)) ([b7620c0](https://github.com/linz/basemaps/commit/b7620c0f6c82be83669d43fb0fefdc8b1733ee00))
+* skip loading tiff config when viewing vector tiles BM-2026 ([#3679](https://github.com/linz/basemaps/issues/3679)) ([24fef3b](https://github.com/linz/basemaps/commit/24fef3bf6a018532f91e9524919a2557ba322b02))
+
 ## [8.24.0](https://github.com/linz/basemaps/compare/v8.23.0...v8.24.0) (2026-12-06)
 
 
